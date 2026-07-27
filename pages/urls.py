@@ -30,8 +30,8 @@ urlpatterns = [
     path('notanote/best/instruction/', views.notanote_best_instruction, name='notanote_best_instruction'),
     path('notanote/rank/', views.notanote_rank, name='notanote_rank'),
     path('notanote/pcdownload/', views.notanote_pcdownload, name='notanote_pcdownload'),
-    path('notanote/wikitest/', views.notanote_wikitest, name='notanote_wikitest'),
-    path('randomnum/', views.randomnum, name='randomnum'),
     path('posts/', views.posts_index, name='posts_index'),
+    path('randomnum/', views.randomnum, name='randomnum'),
+    path('bookshelf/', views.bookshelf, name='bookshelf'),
     re_path(r'^posts/(?P<id>\d+)/$', views.posts, name='posts'),
 ]

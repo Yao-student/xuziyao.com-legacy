@@ -39,38 +39,48 @@
 <form id="form" class="form">
   {% csrf_token %}
   <p>
-    <label for="scoreFile" class="form-label">成绩文件:</label>
+    <label for="score-file" class="form-label">成绩文件:</label>
     <input type="file" id="score-file" class="form-control" required>
   </p>
   <p>
-    <label for="overflowAmount" class="form-label">溢出记录数:</label>
+    <label for="mode" class="form-label">模式:</label>
+    <select id="mode" class="form-control" value="best31" required>
+      <option value="best31">Best31</option>
+      <option value="ap31">AP31</option>
+      <option value="fc31">FC31</option>
+      <option value="apfc31">AP&FC31</option>
+      <option value="almostap31">性歌31</option>
+    </select>
+  </p>
+  <p>
+    <label for="overflow-amount" class="form-label">溢出记录数:</label>
     <input type="number" id="overflow-amount" class="form-control" value="6" min="3" max="12" step="1" required>
   </p>
   <p>
     <label for="avatar" class="form-label">头像:</label>
     <select id="avatar" class="form-control" value="nota-2" required>
-    <option value="nota1">诺塔 1</option>
-    <option value="note1">诺特 1</option>
-    <option value="nota2">诺塔 2</option>
-    <option value="note2">诺特 2</option>
-    <option value="nota3">诺塔 3</option>
-    <option value="note3">诺特 3</option>
-    <option value="ozcuridad">ΩZСÜRIDΛD</option>
-    <option value="threefold-recital-triratna">三相奇谈（净饭）</option>
-    <option value="threefold-recital-taiqing">三相奇谈（三宝）</option>
-    <option value="threefold-recital-transia">三相奇谈（皮月羞）</option>
-    <option value="cybernetic-blazar">cybernetic blazar</option>
-    <option value="innocent-white-nota">Innocent white（诺塔）</option>
-    <option value="innocent-white-note">Innocent white（诺特）</option>
-    <option value="meltovt-necrosys">Meltovt Necrosys</option>
-    <option value="broken-conviction">Broken Conviction</option>
-    <option value="aether-ingita">Aether Ingita!</option>
-    <option value="kaze">Kaze</option>
+      <option value="nota1">诺塔 1</option>
+      <option value="note1">诺特 1</option>
+      <option value="nota2">诺塔 2</option>
+      <option value="note2">诺特 2</option>
+      <option value="nota3">诺塔 3</option>
+      <option value="note3">诺特 3</option>
+      <option value="ozcuridad">ΩZСÜRIDΛD</option>
+      <option value="threefold-recital-triratna">三相奇谈（净饭）</option>
+      <option value="threefold-recital-taiqing">三相奇谈（三宝）</option>
+      <option value="threefold-recital-transia">三相奇谈（皮月羞）</option>
+      <option value="cybernetic-blazar">cybernetic blazar</option>
+      <option value="innocent-white-nota">Innocent white（诺塔）</option>
+      <option value="innocent-white-note">Innocent white（诺特）</option>
+      <option value="meltovt-necrosys">Meltovt Necrosys</option>
+      <option value="broken-conviction">Broken Conviction</option>
+      <option value="aether-ingita">Aether Ingita!</option>
+      <option value="kaze">Kaze</option>
     </select>
   </p>
   <p>
     <label for="username" class="form-label">用户名:</label>
-    <input type="text" class="form-control" name="username" id="username" value="Username" required>
+    <input type="text" class="form-control" name="username" id="username" value="Guest" required>
   </p>
   <p>
     <label for="character" class="form-label">角色:</label>
@@ -94,6 +104,15 @@
       <option value="anlevi">安列维</option>
     </select>
   </p>
+  <p>
+    <label for="background" class="form-label">背景:</label>
+    <select class="form-control" name="background" id="background" required>
+      <option value="default">默认</option>
+      <option value="corridor">走廊</option>
+      <option value="sakura">樱花</option>
+      <option value="bluescales">青龙城</option>
+    </select>
+  </p>
   <button type="submit" class="btn btn-primary">查分</button>
 </form>
 
@@ -102,7 +121,7 @@
 <h2>感谢</h2>
 
 <ul>
-  <li><a href="https://space.bilibili.com/439775291">qm</a>（Notanote 主策划）</li>
+  <li><a href="https://space.bilibili.com/439775291">qm</a>（Notanote 前主策划）</li>
   <li><a href="https://space.bilibili.com/289100515">羽毛球awa</a>（Notanote 前程序组成员）</li>
 </ul>
 
@@ -123,7 +142,7 @@
     };
 
     // Store the user info settings
-    document.querySelectorAll('#overflow-amount, #avatar, #username, #character').forEach(formControl => {
+    document.querySelectorAll('#mode, #overflow-amount, #avatar, #username, #character, #background').forEach(formControl => {
         formControl.value = Cookies.get(formControl.id) || formControl.value;
         formControl.onchange = () => {
             Cookies.set(formControl.id, formControl.value, {expires: 180});
@@ -363,7 +382,19 @@
                 }
 
                 // Find the records matched the condition
-                if ((acc >= 0.5) && (!(songId in records) || (rank > records[songId].rank))) {
+                const mode = form['mode'].value;
+                if (mode == 'best31') {
+                    var recordFilter = (acc >= 0.5) && (!(songId in records) || (rank > records[songId].rank));
+                } else if (mode == 'ap31') {
+                    var recordFilter = acc == 1;
+                } else if (mode == 'fc31') {
+                    var recordFilter = (score == 1000000) & (acc != 1);
+                } else if (mode == 'apfc31') {
+                    var recordFilter = score == 1000000;
+                } else if (mode == 'almostap31') {
+                    var recordFilter = good + bad + miss == 1;
+                }
+                if (recordFilter) {
 
                     // Calculate the score rank
                     if (acc == 1) { scoreRank = 'X'; }
@@ -425,7 +456,7 @@
                 document.fonts.add(loadedFont);
 
                 const bg = new Image();
-                bg.src = '/static/notanote/best_image_bg.png';
+                bg.src = `/static/notanote/backgrounds/${form['background'].value}.png`;
                 bg.onload = () => {
                     const bgHeight = 1320 / bg.width * bg.height;
                     const bgWidth = canvas.height / bg.height * bg.width;
@@ -443,6 +474,14 @@
                         loadProgress++;
                         showCanvas(loadProgress);
                     };
+
+                    // Draw the title
+                    const fontFamily = '"MaoKenTangYuan"';
+                    ctx.font = '55px ' + fontFamily;
+                    ctx.textAlign = 'left';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillStyle = 'white';
+                    ctx.fillText(form['mode'].options[form['mode'].selectedIndex].text, 430, 73);
 
                     // Draw the left line of the user info
                     ctx.strokeStyle = 'white';
@@ -462,7 +501,6 @@
                     };
 
                     // Draw the username
-                    const fontFamily = '"MaoKenTangYuan"';
                     ctx.font = '50px ' + fontFamily;
                     ctx.textAlign = 'left';
                     ctx.textBaseline = 'top';

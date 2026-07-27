@@ -3,9 +3,15 @@
 ## 介绍
 
 我的个人网站。使用 [Django](https://www.djangoproject.com/) Web 框架开发。
-源码中保密内容已被隐藏，文件被添加至 [.gitignore](../.gitignore)，文件内字符被替换为 `secret`。
 
 ## 更新日志
+
+## v3.2.0 (2026.07.23)
+
+- 新增 [书架](https://xuziyao.com/bookshelf/) 板块
+- [Notanote 查分器](https://xuziyao.com/notanote/best/) 增加更多图片生成选项
+- 其他小更改
+- 修复已知问题
 
 ## v3.1.1 (2026.03.14)
 

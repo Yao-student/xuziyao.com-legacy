@@ -3,9 +3,15 @@
 ## Introduction
 
 My personal website. Developed with [Django](https://www.djangoproject.com/) web framework.
-Confidential content has already been hidden. The files are added into [.gitignore](../.gitignore) , and characters in a file are replaced with `secret`。
 
 ## Changelog
+
+## v3.2.0 (2026.07.23)
+
+- Append [Bookshelf](https://xuziyao.com/bookshelf/) section
+- Add more image generation options in [Notanote B31 Calculator](https://xuziyao.com/notanote/best/)
+- Other minor changes
+- Fixed known problems
 
 ## v3.1.1 (2026.03.14)
 

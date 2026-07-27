@@ -258,14 +258,6 @@ def notanote_rank(request):
 def notanote_pcdownload(request):
     return render(request, 'pages/notanote/pcdownload.html')
 
-# Notanote Wiki Test
-def notanote_wikitest(request):
-    return render(request, 'pages/notanote/wikitest.html')
-
-# Random Number Generator
-def randomnum(request):
-    return render(request, 'pages/randomnum.html')
-
 # Posts
 def posts_index(request):
     posts = Post.objects.all().order_by('-date')
@@ -281,6 +273,16 @@ def posts(request, id):
     tags = post.tags.split(',') if post.tags else []
     context = {'id': id, 'title': title, 'date': date, 'tags': tags}
     return render(request, f'pages/posts/{id}.html', context)
+
+# Bookshelf
+def bookshelf(request):
+    books = Book.objects.all()
+    context = {'books': books}
+    return render(request, 'pages/bookshelf.html', context)
+
+# Random Number Generator
+def randomnum(request):
+    return render(request, 'pages/randomnum.html')
 
 # 400
 def bad_request(request):

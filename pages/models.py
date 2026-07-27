@@ -26,3 +26,13 @@ class Post(models.Model):
 
     def __str__(self):
         return self.title
+    
+# Books
+class Book(models.Model):
+    title = models.CharField(max_length=80)
+    author = models.CharField(max_length=80)
+    publisher = models.CharField(max_length=80)
+    edition = models.CharField(max_length=80)
+
+    def __str__(self):
+        return f'《{self.title}》{self.author}'

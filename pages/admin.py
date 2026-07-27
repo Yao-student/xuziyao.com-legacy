@@ -3,3 +3,4 @@ from pages.models import *
 
 admin.site.register(PhigrosFanmadeChart)
 admin.site.register(Post)
+admin.site.register(Book)
